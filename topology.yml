@@ -1,0 +1,38 @@
+name: mhhjv
+hosts:
+  - name: web-chal
+    base_box:
+      image: MCTE-Glance-Storage-Test-1796981288
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+  - name: pwn-box
+    base_box:
+      image: MCTE-Glance-Storage-Test-1796981288
+      mgmt_user: ubuntu
+    flavor: standard.small
+    hidden: false
+routers:
+  - name: gw-router
+    base_box:
+      image: VyOS-Enterprise-Router-v1.3
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+    hidden: false
+networks:
+  - name: ctf-arena
+    cidr: 10.10.1.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: web-chal
+    network: ctf-arena
+    ip: 10.10.1.10
+  - host: pwn-box
+    network: ctf-arena
+    ip: 10.10.1.11
+router_mappings:
+  - router: gw-router
+    network: ctf-arena
+    ip: 10.10.1.1
+groups: []
