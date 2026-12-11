@@ -2,21 +2,21 @@ name: mhhjv
 hosts:
   - name: web-chal
     base_box:
-      image: MCTE-Glance-Storage-Test-1796981288
+      image: Ubuntu-PostgreSQL-Database
       mgmt_user: ubuntu
-    flavor: standard.small
+    flavor: mcte.database
     hidden: false
   - name: pwn-box
     base_box:
-      image: MCTE-Glance-Storage-Test-1796981288
+      image: OWASP-JuiceShop-WebServer
       mgmt_user: ubuntu
-    flavor: standard.small
+    flavor: crczp.win-s45
     hidden: false
 routers:
   - name: gw-router
     base_box:
-      image: VyOS-Enterprise-Router-v1.3
-      mgmt_user: ubuntu
+      image: Branch-Office-Router-Debian
+      mgmt_user: debian
     flavor: mcte.webdashboard
     hidden: false
 networks:
